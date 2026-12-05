@@ -7,6 +7,12 @@ Last updated: **2026-10-13** · Production at `16fb97c`: Rootstock (deployed 12 
 ---
 
 
+## sk8r page, plan and draft (sk8r Step 14.1) — 5 December 2026
+
+At Akash's request, from the sk8r lead's handoff (sk8r Phase 14). Branch `sk8r-page` from `v2@03a5c89`, local only. Before starting: the Workspace copy, `D:\Studio\projects\akash-damle-portfolio`, `origin/v2` and `origin/main` were all at `03a5c89`. Plan in `docs/sk8r-page-plan.md` (what is online, audience, message, sections, claims and what each rests on, questions for Akash). `app/sk8r/page.tsx` is redrafted for everyone: opens with "Your AI chats forget. Your project shouldn't.", the trip difference as two chat windows in the hero, three steps and "Keep your momentum.", the four files, the first try, what you can do (code runs are one of five), safety and limits. All text from sk8r's README on `main@ff3a9be` and `docs/first-try.md`. The master model, checkpoints and sharing are only in sk8r's "Unreleased", so the page waits for the next sk8r release; its doc links 404 until then. `pnpm install` (lockfile unchanged), ESLint on the page silent, `pnpm build` passes; `/sk8r` answered 200 from `next start` with the new title and preview tags. Not checked: how it looks (no browser tool here), the social image (still the old cover), `/projects/sk8r` and the home chip (14.2). Paused for Akash.
+
+---
+
 ## sk8r landing page — 16 November 2026
 
 At Akash's request: a landing page at `/sk8r` (`app/sk8r/page.tsx`), on branch `sk8r-landing` from `v2`, local only. Sections: hero ("Keep your momentum.", what sk8r does, `uv tool install sk8r` with a copy button, GitHub and PyPI buttons, one line of facts), the README's real one-approval exchange with its caveat (about 11 seconds, packages already installed) and a link to the field results, three benefits (one plan, one yes; a real start, not a guess; safe to try), the shipped presets, three start steps, and a closing call to action (GitHub, the build article, the case study). New `components/copy-command.tsx` (client; clipboard with a prompt fallback, like the share buttons). `/sk8r` added to the sitemap; projects gain an optional `product` link, shown as a "Product page" button on `/projects/sk8r`. Open Graph and Twitter use `/sk8r-social.png`. Checked in light, dark and at 390 px (long lines in the run example now wrap instead of clipping). Known, not changed: the site header cuts "Experience" at 390 px on every page.
