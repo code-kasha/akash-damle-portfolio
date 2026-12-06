@@ -94,3 +94,87 @@ Before the page goes online (14.4), each one is tried again with the released ve
 
 Paused for Akash. With the answers, and once Phase 13 is done and the sk8r lead's prompt arrives, Step 14.2 builds the page
 from this draft, the new social image, `/projects/sk8r` and the home chip.
+
+## Handoff to Sol (2026-12-06)
+
+Written by Claude Opus 5.5 at the sk8r lead's request, for GPT-6.2 Sol, who takes over sk8r Phase 14. Step 14.1 is done
+and paused for Akash; nothing from it is pushed, deployed or approved yet.
+
+### Where everything stands
+
+- **Repository:** `C:\Users\akash\Workspace\akash-damle-portfolio` (Next.js 16.2.4, `pnpm` 12.3.4, GitHub
+  `code-kasha/akash-damle-portfolio`). Work only here. The parked copy `D:\Studio\projects\akash-damle-portfolio` and the
+  T3 project of the same name (which still points at the D: copy) are not used.
+- **Commits, checked 2026-12-06:** local `v2`, `origin/v2`, `origin/main`, GitHub's `v2` and `main` and the D: copy are all at
+  `03a5c89`. `main` deploys to akashdamle.in through Vercel, so the live `/sk8r` is the 2026-11-16 page (code projects only).
+- **This work:** branch `sk8r-page` from `v2@03a5c89`, local only. `12e9313` holds this plan, the redrafted
+  `app/sk8r/page.tsx` and an entry at the top of `agent-start.md`; the commit after it adds this handoff. Old local branches
+  `sk8r-landing`, `sk8r-launch` and `sk8r-home-link` are earlier work that is already in `v2`.
+- **Untracked `output/` and `tmp/`** exist in both copies; they are not ours. Leave them alone.
+
+### Akash's four open questions (asked 2026-12-05, not answered yet)
+
+1. The hero: the difference as two chat windows (as drafted), or the old cover image?
+2. The first button: "Try it in ten minutes" (`docs/first-try.md`) or "Start here" (`docs/start.md`)?
+3. Update `/projects/sk8r` and the home banner together with the page in 14.2?
+4. Name Codex only once sk8r Step 11.11 is fixed (`pack init` stops in Codex's sandbox, where `.git` is read-only)?
+
+### Out of date on the live site
+
+- **Home banner** `app/page.tsx:98`: "sk8r 1.0: set a project up so it runs, after one approval". Version and message (14.2).
+- **`/projects/sk8r`** in `lib/projects.ts` (from line 63): tagline and approach describe the run kit only; outcome says
+  "Released as 1.0 on PyPI" (1.3.0 is on PyPI; the next release may be later); screenshot alt names 1.0.1. Its "Product
+  page" button already goes to `/sk8r`. Changing project data means `pnpm resume` and committing the PDFs (`agent-start.md`
+  section 4); the one-page résumé must stay one page.
+- **`/blog/sk8r-from-clone-to-running-app`**: the 1.0 build story dated 2026-11-16; Step 14.3 adds an update with its date and
+  keeps the address. Post dates live in `lib/posts.ts` (no front matter).
+- **`/blog/a-context-pack-for-ai-sessions-measured`**: line 121 says "sk8r is early, at version 0.1"; the section from line 111
+  describes `sk8r pack init` as of 0.1. Step 14.3 checks it all.
+- **Social preview** `/sk8r-social.png`: "Keep your momentum." with a terminal, code only. A new image with the opening line
+  belongs to 14.2, made with `scripts/build-project-covers.mjs` (dark and light). That script rewrites the other covers' SVGs
+  with LF line endings: restore those afterwards (the content and PNGs are identical).
+
+### What waits for the sk8r release
+
+- The whole page goes online with or after the next sk8r release, and only after Akash's OK to the preview (14.4).
+- The master model, checkpoints and sharing are in sk8r's CHANGELOG under "Unreleased", not in 1.3.0 (1.2.0 shipped only the
+  light setup). The page promises them, so it cannot go online before the release.
+- Every docs link on the draft points to `github.com/code-kasha/sk8r/blob/main/docs/...`; several give 404 until the new
+  documentation (sk8r Phase 13.2 to 13.4) is on `main`. Check every link at the release.
+- The text follows sk8r's README on `main@ff3a9be` (13.1). When the rest of Phase 13 is written, compare the page with it and
+  take its wording. The sk8r lead sends a detailed prompt when the documentation is done.
+- Section 6 of this plan lists each claim and what to try again with the released version, including the first try from a
+  fresh `uv tool install sk8r`, timed.
+
+### How to preview the page
+
+```text
+git switch sk8r-page
+pnpm install          # node_modules was installed on 2026-12-05; the lockfile did not change
+pnpm build            # must pass
+pnpm exec eslint .    # must be silent apart from known JSDoc warnings
+pnpm exec next start -p 3100
+```
+
+Then open `http://localhost:3100/sk8r`. Port 3100 was free; **never use 8000, 8081 or 11434** (Akash's servers). The
+preview from 2026-12-05 stopped when that session ended; no server is running now. `pnpm dev` works too, but the dev
+server serves stale CSS after structural changes (`agent-start.md` section 5).
+
+### Not checked yet
+
+- How the draft looks: phone and desktop, light and dark. No browser tool was available (no Playwright in Node or Python).
+  The site's rule is to verify visual claims by measurement (computed styles, element sizes). Known on every page: at 390 px
+  the site header cuts "Experience".
+- Link previews from the deployed site, and the README and PyPI links to `/sk8r` (14.4).
+
+### Rules that are easy to miss
+
+- This repository's `AGENTS.md` and `agent-start.md` come first: commit locally, never push, merge to `main` or deploy
+  without Akash's go in that message. Before writing Next.js code, read the guide in `node_modules/next/dist/docs/`.
+- Then `C:\Users\akash\Workspace\AGENTS.md`: before deleting or moving anything in the Workspace, run the drift check it names.
+- Read sk8r's plan with `git -C C:\Users\akash\Workspace\sk8r show main:TODO.md`; never switch that checkout.
+- Every claim and example on the page must be real and tried; no unverifiable numbers (a settled rule of this site).
+- Each step pauses for Akash. Report what changed, what was checked and what was not. Akash prefers long findings one item
+  at a time, waiting between them.
+- The GitHub profile (`code-kasha/code-kasha`, Step 14.5) is updated with the website in its own chat; keep links and
+  wording consistent with it.
