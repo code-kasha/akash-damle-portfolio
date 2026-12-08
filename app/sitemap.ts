@@ -4,7 +4,7 @@ import { projects } from "@/lib/projects"
 import { getPublishedPosts } from "@/lib/posts"
 
 /**
- * List the homepage, the projects and published blog posts (drafts never).
+ * List public pages, projects and published blog posts.
  * @returns Canonical URLs for existing pages.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 	return [
 		{ url: new URL("/", contact.site).href },
 		{ url: new URL("/sk8r", contact.site).href },
+		{ url: new URL("/support", contact.site).href },
 		...projects.map((project) => ({
 			url: new URL(`/projects/${project.slug}`, contact.site).href,
 		})),

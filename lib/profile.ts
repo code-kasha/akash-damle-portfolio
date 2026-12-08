@@ -28,6 +28,8 @@ export const identity = {
 export const contact = {
 	email: "akashdamle07@gmail.com",
 	github: "https://github.com/code-kasha",
+	githubSponsors: "https://github.com/sponsors/code-kasha",
+	upi: "akashdamle07@oksbi",
 	linkedin: "https://www.linkedin.com/in/akashdamle/",
 	site: "https://www.akashdamle.in",
 	/** RESUME ONLY. Already public via the linked PDF. */

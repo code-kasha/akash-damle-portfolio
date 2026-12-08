@@ -6,6 +6,15 @@ Last updated: **2026-10-13** · Production at `16fb97c`: Rootstock (deployed 12 
 
 ---
 
+## Support page — 8 December 2026
+
+At Akash's request, via the sk8r lead, added `/support` on `support-page` from `v2@03a5c89` for local review. The page explains how donations help fund the AI subscriptions used to build sk8r and other open-source tools. The UPI heading includes NRIs with an Indian bank account, as Akash requested. The panel has a scannable QR and a copy button for the UPI ID. GitHub Sponsors offers one-time and monthly support, and a JSX comment marks the future Ko-fi slot. The page has its own metadata and sitemap entry. Akash will decide where to link it from.
+
+Image provenance. The Google Pay card came from `C:\Users\akash\.t3\userdata\attachments\mcp-e646e4c5-840f-4499-8219-e7e1287d7f22-1a9d682b-0d84-4788-83ad-f595a8674ad6.png`. A one-off Node script used Next's bundled sharp 0.34.5 to extract the box at left 214, top 387, width 724, height 724 (pixels from the top left), then added 88 white pixels on each side for the quiet zone. The resulting `public/support/upi-qr.png` is 900 × 900 and contains only the QR and its margin. ZXing-C++ decoded the original and cropped PNG to the same 68-byte UPI payload for `akashdamle07@oksbi`.
+
+Validation. `pnpm lint` passed with 0 errors and 50 existing warnings. `pnpm build` generated `/support` as a static page. `next start` on loopback port 58578 returned 200 for the page, sitemap and QR, with the expected metadata and heading. Browser checks confirmed the copy button's confirmation, a white QR background in both themes and no content overflow at 390 px. The shared header still clips “Experience” at that width. Screenshots are `light.png`, `dark.png` and `mobile.png` in `C:\Users\akash\AppData\Local\Temp\portfolio-support-e92700d6`. ZXing-C++ decoded the same payload from all three. The GitHub Sponsors profile displayed monthly and one-time options. No payment was attempted. The browser tab and local server were closed.
+
+---
 
 ## sk8r landing page — 16 November 2026
 
