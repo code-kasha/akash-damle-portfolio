@@ -4,7 +4,7 @@ import { createRequire } from 'node:module'
 const require = createRequire(import.meta.url)
 const sharp = createRequire(require.resolve('next/package.json'))('sharp')
 const projects = [
-  ['sk8r', ['sk8r'], 'DEVELOPER TOOLING', 'Keep your momentum.', '#f2a99b', 'terminal'],
+  ['sk8r', ['Your AI chats forget.', "Your project shouldn't."], 'sk8r · DEVELOPER TOOLING', 'Keep your momentum.', '#f2a99b', 'chat'],
   ['rootstock', ['Rootstock'], 'FOUNDATION', 'Start complete. Prune to fit.', '#b9df98', 'tree'],
   ['promeet-desk', ['Pro Meet Desk'], 'BOOKINGS', 'Time reserved. Privacy preserved.', '#a6dcd5', 'calendar'],
   ['lead-platform', ['Lead Management', 'Platform'], 'SALES', 'From first contact to next action.', '#d3bcf2', 'columns'],
