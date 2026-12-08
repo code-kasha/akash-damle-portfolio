@@ -6,6 +6,14 @@ Last updated: **2026-10-13** · Production at `16fb97c`: Rootstock (deployed 12 
 
 ---
 
+## sk8r citation and origins — 8 December 2026
+
+Added the sk8r 1.4.2 plain-text and BibTeX citations near the end of `/sk8r` on `sk8r-citation`, based on `main@ef9c267`. Both reuse the site's clipboard button. The section links to the pinned public `CITATION.cff`, the 3 November context-pack article and its original revision, and the article about the 16 November sk8r 1.0 release. Both articles describe the workflow connection and retain their existing publication and update dates.
+
+`pnpm lint` passed with zero errors and the existing 50 warnings. `pnpm build` and `git diff --check` passed. `/sk8r` and both articles returned 200 from `next start` on port 52911. The GitHub repository, citation file and original article revision also returned 200. Both copy buttons showed confirmation and pasted the displayed text exactly. The citation section fits at 390 px. The shared header still clips “Experience” at that width. Screenshots are `light.png`, `dark.png` and `mobile-390.png` in `C:\Users\akash\AppData\Local\Temp\portfolio-sk8r-citation-8b91665f`. The preview tab is closed and the local server is stopped. Publication waits for Akash's approval.
+
+---
+
 ## sk8r product page and articles — 8 December 2026
 
 Prepared locally on `sk8r-page` after merging `v2@9b3702a` for the support page. The product page now shows two fresh chats, the first-try and start guides, the project workflow, platform coverage and sk8r 1.4.2. The homepage, case study and both social covers use the new message. The case study's terminal screenshot is historical.

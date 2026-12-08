@@ -1,12 +1,21 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { Aurora } from "@/components/aurora"
-import { CopyCommand } from "@/components/copy-command"
+import { CopyButton, CopyCommand } from "@/components/copy-command"
 import { Button } from "@/components/ui/button"
 
 const repo = "https://github.com/code-kasha/sk8r"
 const docs = `${repo}/blob/main/docs`
 const pypi = "https://pypi.org/project/sk8r/1.4.2/"
+const citationFile = `${repo}/blob/f57c0f517655b7761e06b338fa4c9ccafaf2d0c0/CITATION.cff`
+const plainCitation = `Damle, Akash (2026). sk8r (v1.4.2) [Software]. ${repo}`
+const bibtex = `@misc{damle2026sk8r,
+  author = {Damle, Akash},
+  title = {sk8r},
+  version = {1.4.2},
+  year = {2026},
+  url = {${repo}}
+}`
 const headline = "Your AI chats forget. Your project shouldn't."
 const title = `sk8r — ${headline}`
 const description =
@@ -91,6 +100,7 @@ const files = [
 const section = "border-t px-6 py-14 sm:py-20"
 const heading = "font-display text-3xl font-bold tracking-tight md:text-4xl"
 const textLink = "font-medium underline underline-offset-4 hover:text-primary"
+const citationCopy = "border hover:bg-muted"
 
 /**
  * Product page for sk8r.
@@ -291,6 +301,35 @@ export default function Sk8rPage() {
 						<strong className="text-foreground">Help wanted.</strong> If you use sk8r with a tool or system marked 🟡,{" "}
 						<a className={textLink} href={`${repo}/issues/new?template=platform_report.yml`}>open a platform report</a>{" "}
 						with what worked and what didn&apos;t. Each report moves it toward ✅ and shapes where sk8r goes next.
+					</p>
+				</div>
+			</section>
+
+			<section className={section} aria-labelledby="cite-sk8r">
+				<div className="mx-auto max-w-5xl">
+					<h2 id="cite-sk8r" className={heading}>Cite sk8r</h2>
+					<p className="mt-3 font-semibold">sk8r by Akash Damle</p>
+					<div className="bg-card mt-5 max-w-3xl divide-y rounded-2xl border">
+						<div className="flex flex-wrap items-center justify-between gap-3 p-4 sm:px-5">
+							<p className="text-sm leading-relaxed [overflow-wrap:anywhere]">{plainCitation}</p>
+							<CopyButton text={plainCitation} label="Copy plain citation" className={citationCopy} />
+						</div>
+						<div className="p-4 sm:px-5">
+							<div className="mb-3 flex items-center justify-between gap-3">
+								<h3 className="text-sm font-semibold">BibTeX</h3>
+								<CopyButton text={bibtex} label="Copy BibTeX" className={citationCopy} />
+							</div>
+							<pre className="bg-muted/60 rounded-lg p-3 text-xs leading-relaxed whitespace-pre-wrap [overflow-wrap:anywhere]"><code>{bibtex}</code></pre>
+						</div>
+					</div>
+					<p className="mt-4 text-sm"><a className={textLink} href={citationFile}>CITATION.cff on GitHub</a></p>
+					<h3 className="font-display mt-7 text-xl font-bold">Origins</h3>
+					<p className="text-muted-foreground mt-2 max-w-3xl leading-relaxed">
+						Akash described the workflow sk8r grew from on 3 November 2026 in{" "}
+						<Link className={textLink} href="/blog/a-context-pack-for-ai-sessions-measured">the context-pack article</Link>{" "}
+						(<a className={textLink} href="https://github.com/code-kasha/akash-damle-portfolio/blob/66fcadccc71af1716db65549f993774ccffd6d88/content/blog/a-context-pack-for-ai-sessions-measured.mdx">original revision on GitHub</a>).
+						{" "}sk8r 1.0 was released on 16 November 2026, as documented in{" "}
+						<Link className={textLink} href="/blog/sk8r-from-clone-to-running-app">the build article</Link>.
 					</p>
 				</div>
 			</section>
