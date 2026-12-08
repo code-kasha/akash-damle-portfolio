@@ -30,24 +30,24 @@ export type Post = {
 export const posts: Post[] = [
 	{
 		slug: 'sk8r-from-clone-to-running-app',
-		title: 'sk8r: from a fresh clone to a running app in one approval',
-		description: 'Four attempts on Lead Platform shaped a setup tool; Operations API and a fresh install on Rootstock then reached HTTP 200 after one approval. What sk8r 1.0 verifies, what it asks before running, what it can undo, and what remains untested.',
+		title: 'sk8r: from a fresh clone to a project the next AI can pick up',
+		description: 'What one approval established in the original setup runs, and how sk8r 1.4.2 carries a plan, reviews and changes across AI chats.',
 		published: '2026-11-16',
-		updated: '2026-11-16',
+		updated: '2026-12-08',
 		status: 'published',
 		tags: ['Python', 'Developer tools', 'AI agents', 'T3 Code'],
-		readingMinutes: 10,
+		readingMinutes: 3,
 	},
 	{
 		slug: 'a-context-pack-for-ai-sessions-measured',
 		title: 'One task, one commit, one pack update: running a long project across fresh AI threads',
 		description:
-			'A workflow for a twelve-phase project: commit only when a task is done, update a 10 KB context pack after the commit, and start each phase in a new thread. How it relates to Cline Memory Bank and handoff files, and what it cost and saved when measured.',
+			'What I measured when fresh AI threads started work with a short project briefing in November 2026, and how to set up the workflow in sk8r 1.4.2.',
 		published: '2026-11-03',
-		updated: '2026-11-15',
+		updated: '2026-12-08',
 		status: 'published',
 		tags: ['AI agents', 'Claude Code', 'Workflow'],
-		readingMinutes: 11,
+		readingMinutes: 6,
 	},
 	{
 		slug: 'roomwave-rooms-where-removal-reaches-open-tabs',
@@ -138,10 +138,11 @@ export function getVisiblePost(slug: string): Post | undefined {
 /**
  * Formats a post's date for display, e.g. "25 September 2026".
  * @param post - The post to date.
- * @returns The publication date, or the last update for drafts.
+ * @param date - Which date to display.
+ * @returns The formatted date, using the last update for drafts.
  */
-export function formatPostDate(post: Post): string {
-	const iso = post.published ?? post.updated
+export function formatPostDate(post: Post, date: 'published' | 'updated' = 'published'): string {
+	const iso = date === 'updated' ? post.updated : post.published ?? post.updated
 	return new Intl.DateTimeFormat('en-GB', {
 		day: 'numeric',
 		month: 'long',

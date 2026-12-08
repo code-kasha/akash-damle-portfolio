@@ -6,6 +6,18 @@ Last updated: **2026-10-13** · Production at `16fb97c`: Rootstock (deployed 12 
 
 ---
 
+## sk8r product page and articles — 8 December 2026
+
+Prepared locally on `sk8r-page` after merging `v2@9b3702a` for the support page. The product page now shows two fresh chats, the first-try and start guides, the project workflow, platform coverage and sk8r 1.4.2. The homepage, case study and both social covers use the new message. The case study's terminal screenshot is historical.
+
+Both articles keep their addresses and show an updated date. The build story keeps the November launch and the Lead Platform and Operations API field results, then adds a disposable home-lab example with a verified checkpoint. The context-pack article keeps its November measurements and describes the current master, team setup and optional hooks. The public README describes how sk8r is built. Its older count does not verify the proposed 300 handoffs, so the page links to the workflow without a count.
+
+Validation. `pnpm lint` passed with zero errors and 50 existing warnings. `pnpm build` passed. The six requested routes and the sk8r images returned 200 from `next start` on port 3100. All 25 external links from the product page and both articles returned 200 after redirects, including sign-in for the issue form and social sharing. T3 preview confirmed light and dark, the copy confirmation and the page at 390 px. The shared header still clips “Experience” at that width. Screenshots and link results are in `C:\Users\akash\AppData\Local\Temp\portfolio-sk8r-14-f7297173`. The preview tab and server were closed.
+
+`pnpm resume` generated one page for the short PDF and five for the full PDF. A clean regeneration with the pre-edit project data also produced one and five pages. Both new PDFs were rendered and inspected. Publication waits for Akash's review.
+
+---
+
 ## Support page — 8 December 2026
 
 At Akash's request, via the sk8r lead, added `/support` on `support-page` from `v2@03a5c89` for local review. The page explains how donations help fund the AI subscriptions used to build sk8r and other open-source tools. The UPI heading includes NRIs with an Indian bank account, as Akash requested. The panel has a scannable QR and a copy button for the UPI ID. GitHub Sponsors offers one-time and monthly support, and a JSX comment marks the future Ko-fi slot. The page has its own metadata and sitemap entry. Akash will decide where to link it from.
