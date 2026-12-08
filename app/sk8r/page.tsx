@@ -1,253 +1,310 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import Image from "next/image"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
-import { Reveal, Stagger, StaggerItem } from "@/components/motion-primitives"
 import { Aurora } from "@/components/aurora"
 import { CopyCommand } from "@/components/copy-command"
+import { Button } from "@/components/ui/button"
 
 const repo = "https://github.com/code-kasha/sk8r"
-const pypi = "https://pypi.org/project/sk8r/"
-const install = "uv tool install sk8r"
+const docs = `${repo}/blob/main/docs`
+const pypi = "https://pypi.org/project/sk8r/1.4.2/"
+const headline = "Your AI chats forget. Your project shouldn't."
+const title = `sk8r — ${headline}`
 const description =
-	"sk8r sets a project up so it actually runs: it works out what the project is, installs it, fills local settings, adds run buttons to your editor and checks the app really starts, after one approval."
+	"Start a fresh AI chat and pick up where you left off. sk8r keeps the plan and the next step in your project folder. Free and open source."
 
 export const metadata: Metadata = {
-	title: "sk8r — Keep your momentum",
+	title,
 	description,
 	alternates: { canonical: "/sk8r" },
 	openGraph: {
 		type: "website",
 		url: "/sk8r",
-		title: "sk8r — Keep your momentum",
+		title,
 		description,
-		images: [{ url: "/sk8r-social.png", width: 1280, height: 640, alt: "sk8r: Keep your momentum." }],
+		images: [{ url: "/sk8r-social.png", width: 1280, height: 640, alt: headline }],
 	},
 	twitter: {
 		card: "summary_large_image",
-		title: "sk8r — Keep your momentum",
+		title,
 		description,
-		images: [{ url: "/sk8r-social.png", alt: "sk8r: Keep your momentum." }],
+		images: [{ url: "/sk8r-social.png", alt: headline }],
 	},
 }
 
-const exchange = [
-	{ who: "You", text: "Set this project up with sk8r; follow `sk8r guide`." },
+const chats = [
 	{
-		who: "Agent",
-		text: "Here is the plan:\n1. Write sk8r.toml (preset django, python=uv inferred from uv.lock)\n2. Write 3 run buttons into T3 Code (backup first)\n3. Setup: uv sync\n4. Add app settings to .env: SECRET_KEY, ALLOWED_HOSTS, DATABASE_URL, DEBUG (names only)\n5. Start check: wait for http://127.0.0.1:8000/admin/login/, then stop\nApprove?",
-	},
-	{ who: "You", text: "approve it" },
-	{
-		who: "Agent",
-		text: "configured ✓  dependencies installed ✓  dry-run verified ✓  launched ✓ (HTTP 200)",
-	},
-]
-
-const benefits = [
-	{
-		title: "One plan, one yes",
-		body: "sk8r works out the stack from the files that are there, then shows everything it will do as one numbered plan: configuration, run buttons, installs, missing settings and a start check. Approve once and it carries it all out. Preview first with sk8r run --dry-run.",
+		label: "Without sk8r",
+		question: "What's next for my trip?",
+		answer: "I can't tell what's next for your trip yet. … I also found no saved notes about the trip.",
 	},
 	{
-		title: "A real start, not a guess",
-		body: "“It should work now” isn't an answer. sk8r starts the app, waits for a real HTTP response on your machine, then stops what it started. It reports configured, installed, checked and launched separately, and never touches a server you're already running.",
-	},
-	{
-		title: "Safe to try",
-		body: "A project's commands run only after you've seen and approved them, with the full path of every program. Settings values are never printed. And sk8r undo reverses everything it changed, leaving your own edits alone.",
+		label: "With sk8r",
+		question: "What's next?",
+		answer: "The next step is … the Sintra day for Monday 12 April 2027. … Flights (310) and the guesthouse (340) are paid, leaving 550 for everything else.",
 	},
 ]
 
-const stacks = ["Django", "Django + Vite", "Django + Expo", "FastAPI + Vite", "Next.js", "Static Python"]
-
-const steps = [
-	{ title: "Install", body: "With uv on any machine with Python 3.11 or later:", command: install },
-	{
-		title: "Ask your assistant",
-		body: "In T3 Code, open your project and say: “Set this project up with sk8r; follow sk8r guide.” Read the plan, approve once, and the run buttons appear.",
-	},
-	{ title: "Or use a terminal", body: "In your project, preview the plan without changing anything. Then sk8r run carries it out after one yes, and sk8r start dev launches the app.", command: "sk8r run --dry-run" },
+const workflow = [
+	{ step: "Plan", who: "You and your main AI", action: 'Write the task and what "done" means', record: "TODO.md" },
+	{ step: "Build", who: "The same AI, or another one", action: <>Reads the brief (<code>sk8r brief</code>), builds, tests</>, record: "Its own branch" },
+	{ step: "Small jobs", who: "Optional AI on your computer", action: "Does a job from a short task card. sk8r checks its files.", record: "A task card" },
+	{ step: "Review", who: "Your lead AI, then you", action: <>Checks the work (<code>sk8r step check</code>), then you accept it</>, record: "log.md" },
+	{ step: "Next day", who: "Any chat, any AI", action: <>Ask “What&apos;s next?” and pick up the next task.</>, record: "All of the above" },
 ]
+
+const platforms = [
+	{ name: "T3 Code, Claude Code, Codex", icon: "✅", status: "Tested daily" },
+	{ name: "Windows, Linux", icon: "✅", status: "Tested on every release" },
+	{ name: "Gemini CLI, Cursor, Copilot, Kiro and other file-editing AIs", icon: "🟡", status: "Should work, not yet tested. Tell us how it goes." },
+	{ name: "macOS", icon: "🟡", status: "Not tested on a real Mac. Automatic tests run on macOS, but nothing is promised until someone tries it on one." },
+	{ name: "AIs that can't read or write your files", icon: "❌", status: "Not supported" },
+]
+
+const uses = [
+	{
+		title: "Side projects",
+		body: "Most side projects die between evenings. sk8r remembers where you stopped.",
+		url: `${docs}/general-projects.md#more-ideas`,
+		label: "Everyday project guide",
+	},
+	{
+		title: "Job search",
+		body: "Keep your application spreadsheet. Your AI can read the work around it: each tailored CV, each interview’s prep and what’s next.",
+		url: `${docs}/general-projects.md#job-search`,
+		label: "Job search example",
+	},
+	{
+		title: "Code projects",
+		body: "Preview one setup plan. After approval, sk8r can install dependencies, add T3 Code run buttons and check that the app answers.",
+		url: `${docs}/run.md`,
+		label: "Set up a code project",
+	},
+]
+
+const files = [
+	{ name: "The briefing", path: "docs/context-pack.md", body: "What the project is, where things stand and what comes next." },
+	{ name: "The plan", path: "TODO.md", body: "Tasks that are ticked off as you go." },
+	{ name: "The log", path: "log.md", body: "Dated work and decisions. The everyday-project setup creates it." },
+	{ name: "The instructions", path: "AGENTS.md", body: "Where a new chat starts and how it keeps the files current." },
+]
+
+const section = "border-t px-6 py-14 sm:py-20"
+const heading = "font-display text-3xl font-bold tracking-tight md:text-4xl"
+const textLink = "font-medium underline underline-offset-4 hover:text-primary"
 
 /**
- * The sk8r landing page: what it is, a real run, why it helps and how to start.
- * @returns The page.
+ * Product page for sk8r.
+ * @returns The product page.
  */
 export default function Sk8rPage() {
 	return (
 		<main id="main">
-			<section className="relative overflow-hidden px-6 pt-36 pb-24">
+			<section className="relative overflow-hidden px-6 pt-28 pb-14 sm:pt-36 sm:pb-20">
 				<Aurora className="opacity-60" />
-				<div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
+				<div className="relative mx-auto grid max-w-6xl items-center gap-9 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
 					<div>
-					<Reveal y={12}>
-						<p className="text-muted-foreground mb-8 font-mono text-xs tracking-widest uppercase">
-							sk8r · open-source developer tool
+						<p className="text-muted-foreground mb-5 font-mono text-xs tracking-widest uppercase">
+							sk8r 1.4.2 beta · free and open source
 						</p>
-					</Reveal>
-					<Reveal delay={0.05}>
-						<h1 className="font-display mb-6 text-[clamp(2.75rem,9vw,5.5rem)] leading-[1.05] font-bold tracking-[-0.03em]">
-							Keep your momentum.
+						<h1 className="font-display text-[clamp(2.5rem,6vw,4.75rem)] leading-[1.05] font-bold tracking-[-0.03em] text-balance">
+							{headline}
 						</h1>
-						<p className="text-muted-foreground max-w-2xl text-lg leading-relaxed text-balance">
-							Cloning a project is easy. Getting it to run is where momentum dies. {description}
+						<p className="text-muted-foreground mt-5 max-w-lg text-lg leading-relaxed">
+							Use any AI that can work in your folder. Switch whenever you like. The plan and the next step stay in your project.
+							Hit a usage limit? Open another AI. It reads your project and carries on.
 						</p>
-					</Reveal>
-					<Reveal delay={0.12}>
-						<div className="mt-10 flex flex-col gap-4">
-							<CopyCommand command={install} />
+						<div className="mt-7 flex flex-col gap-4">
+							<CopyCommand command="uv tool install sk8r" />
 							<div className="flex flex-wrap gap-3">
-								<Button asChild className="h-11 rounded-full px-6">
-									<a href={repo} target="_blank" rel="noopener noreferrer">
-										Get started on GitHub
-									</a>
+								<Button asChild className="h-11 rounded-full px-5">
+									<a href={`${docs}/first-try.md`}>Try it in ten minutes</a>
 								</Button>
-								<Button asChild variant="outline" className="h-11 rounded-full px-6">
-									<a href={pypi} target="_blank" rel="noopener noreferrer">
-										PyPI
-									</a>
+								<Button asChild variant="outline" className="h-11 rounded-full px-5">
+									<a href={`${docs}/start.md`}>Start here</a>
 								</Button>
 							</div>
-							<p className="text-muted-foreground font-mono text-xs">
-								Free and open source (MIT) · Python 3.11+ · Linux, macOS and Windows · no model, no account
+							<p className="text-muted-foreground max-w-lg text-sm leading-relaxed">
+								Requires uv, Git and an AI tool that can edit local files. Made for T3 Code. Works with Claude Code and Codex.
 							</p>
 						</div>
-					</Reveal>
 					</div>
-					<Reveal delay={0.18}>
-						<div className="overflow-hidden rounded-3xl border shadow-2xl">
-							{/* The cover follows the site theme, like the project cards. */}
-							<Image
-								src="/sk8r-social-light.png"
-								alt="sk8r: Keep your momentum."
-								width={1280}
-								height={640}
-								priority
-								sizes="(min-width: 1024px) 45vw, 100vw"
-								className="h-auto w-full [[data-theme=dark]_&]:hidden"
-							/>
-							<Image
-								src="/sk8r-social.png"
-								alt="sk8r: Keep your momentum."
-								width={1280}
-								height={640}
-								priority
-								sizes="(min-width: 1024px) 45vw, 100vw"
-								className="hidden h-auto w-full [[data-theme=dark]_&]:block"
-							/>
-						</div>
-					</Reveal>
-				</div>
-			</section>
 
-			<section className="px-6 pb-24">
-				<div className="mx-auto max-w-4xl">
-					<Reveal>
-						<div className="overflow-hidden rounded-3xl border border-white/10 bg-[#0d1117] p-5 font-mono text-[0.8rem] sm:p-6 sm:text-[0.85rem] leading-relaxed text-[#e6edf3] shadow-2xl md:p-10">
-							{exchange.map((line, index) => (
-								<div key={index} className="mb-4 grid gap-1 last:mb-0 sm:grid-cols-[4.5rem_1fr] sm:gap-3">
-									<span className={line.who === "You" ? "text-[#7ee2b8]" : "text-[#f2a99b]"}>{line.who}:</span>
-									<span className="whitespace-pre-wrap [overflow-wrap:anywhere]">{line.text}</span>
+					<figure className="grid gap-3">
+						{chats.map(({ label, question, answer }) => (
+							<div key={label} className={`bg-card overflow-hidden rounded-2xl border shadow-lg ${label === "With sk8r" ? "border-primary/60" : ""}`}>
+								<div className="flex justify-between border-b px-4 py-2.5 font-mono text-xs">
+									<span className="font-semibold">{label}</span>
+									<span className="text-muted-foreground">New chat</span>
 								</div>
-							))}
-						</div>
-						<p className="text-muted-foreground mt-4 text-sm leading-relaxed">
-							A real run on a Django project: about 11 seconds from approval to a verified HTTP 200, with its
-							packages already installed.{" "}
-							<a
-								href={`${repo}/blob/main/results/README.md`}
-								target="_blank"
-								rel="noopener noreferrer"
-								className="underline underline-offset-4"
-							>
-								Field results
-							</a>
-						</p>
-					</Reveal>
+								<div className="flex flex-col gap-3 p-4 text-sm leading-relaxed">
+									<p className="bg-muted self-end rounded-2xl px-3 py-1.5">
+										<span className="sr-only">You: </span>{question}
+									</p>
+									<p><span className="text-muted-foreground mr-1 font-mono text-xs">Chat:</span>{answer}</p>
+								</div>
+							</div>
+						))}
+						<figcaption className="text-muted-foreground text-xs leading-relaxed">
+							A made-up trip. Both answers are real excerpts from fresh Claude Haiku 5.5 chats.{" "}
+							<a className={textLink} href={`${docs}/general-projects.md#a-full-example-a-trip`}>Read the trip example</a>.
+						</figcaption>
+					</figure>
 				</div>
 			</section>
 
-			<section className="border-t px-6 py-24">
+			<section className={section} aria-labelledby="workflow">
 				<div className="mx-auto max-w-5xl">
-					<Stagger className="grid gap-6 md:grid-cols-3">
-						{benefits.map((benefit) => (
-							<StaggerItem key={benefit.title}>
-								<Card className="h-full rounded-3xl p-0">
-									<CardContent className="flex flex-col gap-3 p-7">
-										<h2 className="font-display text-xl font-bold tracking-tight">{benefit.title}</h2>
-										<p className="text-muted-foreground leading-relaxed">{benefit.body}</p>
-									</CardContent>
-								</Card>
-							</StaggerItem>
-						))}
-					</Stagger>
-					<Reveal>
-						<div className="mt-14 flex flex-wrap items-center gap-2">
-							<span className="text-muted-foreground mr-2 font-mono text-xs tracking-widest uppercase">
-								Ready for
-							</span>
-							{stacks.map((stack) => (
-								<Badge key={stack} variant="secondary" className="rounded-full font-mono text-xs">
-									{stack}
-								</Badge>
-							))}
-							<span className="text-muted-foreground ml-2 text-sm">and more through presets</span>
-						</div>
-					</Reveal>
-				</div>
-			</section>
-
-			<section className="border-t px-6 py-24">
-				<div className="mx-auto max-w-4xl">
-					<Reveal>
-						<h2 className="font-display mb-12 text-3xl font-bold tracking-tight md:text-4xl">Start in a minute</h2>
-					</Reveal>
-					<Stagger className="flex flex-col gap-10">
-						{steps.map((step, index) => (
-							<StaggerItem key={step.title}>
-								<div className="grid gap-4 md:grid-cols-[3rem_1fr]">
-									<span className="text-muted-foreground font-mono text-sm">0{index + 1}</span>
-									<div className="flex flex-col gap-4">
-										<h3 className="text-lg font-semibold">{step.title}</h3>
-										<p className="text-muted-foreground leading-relaxed">{step.body}</p>
-										{step.command && <CopyCommand command={step.command} />}
-									</div>
-								</div>
-							</StaggerItem>
-						))}
-					</Stagger>
-				</div>
-			</section>
-
-			<section className="border-t px-6 py-24">
-				<div className="mx-auto flex max-w-4xl flex-col gap-6">
-					<Reveal>
-						<h2 className="font-display text-3xl font-bold tracking-tight md:text-4xl">Try it on your next project.</h2>
-						<p className="text-muted-foreground mt-4 max-w-2xl leading-relaxed">
-							sk8r is young and grows from real projects. A preset for your stack is the most welcome
-							contribution, and if you have a Mac, a report of how it went helps most of all.
+					<h2 id="workflow" className={heading}>How a project moves with sk8r</h2>
+					<div className="mt-6 overflow-x-auto rounded-2xl border focus-visible:outline-2 focus-visible:outline-primary" tabIndex={0} role="region" aria-labelledby="workflow">
+						<table className="w-full min-w-[38rem] border-collapse text-left text-sm leading-relaxed">
+							<thead className="bg-muted/60">
+								<tr>{["Step", "Who", "What happens", "Where it’s kept"].map((label) => (
+									<th key={label} scope="col" className="px-4 py-3">{label}</th>
+								))}</tr>
+							</thead>
+							<tbody>
+								{workflow.map(({ step, who, action, record }) => (
+									<tr key={step} className="border-t align-top">
+										<th scope="row" className="px-4 py-3 font-semibold">{step}</th>
+										<td className="px-4 py-3">{who}</td>
+										<td className="px-4 py-3">{action}</td>
+										<td className="px-4 py-3">{record.endsWith(".md") ? <code>{record}</code> : record}</td>
+									</tr>
+								))}
+							</tbody>
+						</table>
+					</div>
+					<div className="bg-muted/40 mt-7 rounded-2xl border p-5 sm:p-7">
+						<h3 className="font-display text-2xl font-bold tracking-tight">Keep your momentum.</h3>
+						<p className="text-muted-foreground mt-2 max-w-3xl leading-relaxed">
+							Start a chat with “What&apos;s next?” At the end, ask your AI to wrap up by updating the briefing and plan, recording decisions in the log if you have one, then running <code>sk8r pack</code>. Review the changes before they’re committed.
 						</p>
-					</Reveal>
-					<Reveal delay={0.08}>
-						<div className="flex flex-wrap gap-3">
-							<Button asChild className="h-11 rounded-full px-6">
-								<a href={repo} target="_blank" rel="noopener noreferrer">
-									GitHub
-								</a>
-							</Button>
-							<Button asChild variant="outline" className="h-11 rounded-full px-6">
-								<Link href="/blog/sk8r-from-clone-to-running-app">How it was built</Link>
-							</Button>
-							<Button asChild variant="outline" className="h-11 rounded-full px-6">
-								<Link href="/projects/sk8r">Case study</Link>
-							</Button>
-						</div>
-					</Reveal>
+					</div>
 				</div>
 			</section>
+
+			<section className={section}>
+				<div className="mx-auto max-w-5xl">
+					<h2 className={heading}>Your project, your tools, your way of working</h2>
+					<p className="text-muted-foreground mt-4 max-w-3xl leading-relaxed">
+						Use one AI or several, in the cloud, on your computer or both. You choose who looks after the plan and who helps with the work. Your AIs make the edits and you review them.
+					</p>
+					<p className="mt-4 max-w-3xl leading-relaxed">
+						sk8r is built with sk8r. Claude leads, GPT builds, and a local AI tries small jobs.{" "}
+						<a className={textLink} href={`${repo}#built-with-sk8r`}>See how sk8r is built</a>{" · "}
+						<a className={textLink} href={`${docs}/agents.md`}>Set up your AI team</a>
+					</p>
+				</div>
+			</section>
+
+			<section className={section}>
+				<div className="mx-auto max-w-5xl">
+					<h2 className={heading}>What you can do with it</h2>
+					<div className="mt-6 grid gap-4 md:grid-cols-3">
+						{uses.map(({ title, body, url, label }) => (
+							<div key={title} className="bg-card flex flex-col gap-3 rounded-2xl border p-5 sm:p-6">
+								<h3 className="font-display text-xl font-bold">{title}</h3>
+								<p className="text-muted-foreground leading-relaxed">{body}</p>
+								<a href={url} className={`mt-auto text-sm ${textLink}`}>{label}</a>
+							</div>
+						))}
+					</div>
+				</div>
+			</section>
+
+			<section className={section}>
+				<div className="mx-auto max-w-5xl">
+					<h2 className={heading}>What you get</h2>
+					<p className="text-muted-foreground mt-4 leading-relaxed">Ordinary text files you can open and read in your project folder.</p>
+					<dl className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+						{files.map(({ name, path, body }) => (
+							<div key={path} className="bg-card rounded-2xl border p-5">
+								<dt className="font-display text-lg font-bold">{name}</dt>
+								<dd className="text-muted-foreground mt-1">
+									<code className="text-foreground text-xs">{path}</code>
+									<p className="mt-2 text-sm leading-relaxed">{body}</p>
+								</dd>
+							</div>
+						))}
+					</dl>
+				</div>
+			</section>
+
+			<section className={section}>
+				<div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-2">
+					<div>
+						<h2 className="font-display text-xl font-bold">“My AI already resumes sessions.”</h2>
+						<p className="text-muted-foreground mt-2 leading-relaxed">
+							Resuming works inside one tool. sk8r works across AI tools and providers, and keeps working when a session is gone.
+						</p>
+					</div>
+					<div>
+						<h2 className="font-display text-xl font-bold">“I keep my own context files.”</h2>
+						<p className="text-muted-foreground mt-2 leading-relaxed">
+							sk8r helps keep them short and current for any AI, and adds assignments, reviews, checks and a guided setup.
+						</p>
+					</div>
+				</div>
+			</section>
+
+			<section className={section}>
+				<div className="mx-auto max-w-5xl">
+					<h2 className={heading}>Safety and limits</h2>
+					<ul className="text-muted-foreground mt-5 grid list-disc gap-x-10 gap-y-3 pl-5 leading-relaxed md:grid-cols-2">
+						<li>Setup, installation and restores wait for your approval. Changed project commands ask again.</li>
+						<li><code>sk8r undo</code> reverses recorded setup changes and leaves later edits alone.</li>
+						<li>sk8r runs locally with no account or server. Your AI tool can read the files it opens, and tools like uv can go online.</li>
+						<li>sk8r reports missing setting names and keeps their values out of its diagnostics and undo journal.</li>
+						<li>You review the AI’s answers and choose what to record. The next chat reads the project files you save.</li>
+						<li>For a work or client repository, check your team’s rules before sharing setup files.</li>
+					</ul>
+					<p className="mt-5 text-sm leading-relaxed">
+						<a className={textLink} href={`${docs}/work-repos.md`}>Work and client repos</a>{" · "}
+						<a className={textLink} href={`${docs}/checkpoint-reference.md`}>Verified checkpoints</a>{" · "}
+						<a className={textLink} href={`${docs}/share-reference.md`}>Review before sharing</a>
+					</p>
+				</div>
+			</section>
+
+			<section className={section}>
+				<div className="mx-auto max-w-5xl">
+					<h2 id="platforms" className={heading}>Where sk8r runs today</h2>
+					<div className="mt-6 overflow-hidden rounded-2xl border">
+						<table aria-labelledby="platforms" className="w-full table-fixed border-collapse text-left text-sm leading-relaxed">
+							<thead className="bg-muted/60">
+								<tr>
+									<th scope="col" className="w-2/5 px-3 py-3 sm:px-4">Tool or system</th>
+									<th scope="col" className="px-3 py-3 sm:px-4">Status</th>
+								</tr>
+							</thead>
+							<tbody>
+								{platforms.map(({ name, icon, status }) => (
+									<tr key={name} className="border-t align-top">
+										<th scope="row" className="px-3 py-3 font-medium sm:px-4">{name}</th>
+										<td className="px-3 py-3 sm:px-4"><span aria-hidden="true">{icon} </span>{status}</td>
+									</tr>
+								))}
+							</tbody>
+						</table>
+					</div>
+					<p className="text-muted-foreground mt-5 leading-relaxed">
+						<strong className="text-foreground">Help wanted.</strong> If you use sk8r with a tool or system marked 🟡,{" "}
+						<a className={textLink} href={`${repo}/issues/new?template=platform_report.yml`}>open a platform report</a>{" "}
+						with what worked and what didn&apos;t. Each report moves it toward ✅ and shapes where sk8r goes next.
+					</p>
+				</div>
+			</section>
+
+			<nav aria-label="More about sk8r" className={section}>
+				<div className="mx-auto flex max-w-5xl flex-wrap gap-x-6 gap-y-3 text-sm">
+					<a className={textLink} href={repo}>GitHub</a>
+					<a className={textLink} href={pypi}>PyPI</a>
+					<a className={textLink} href={`${docs}/README.md`}>Documentation</a>
+					<a className={textLink} href={`${docs}/context-warning.md`}>Chat length warning</a>
+					<Link className={textLink} href="/projects/sk8r">Project case study</Link>
+					<Link className={textLink} href="/blog/sk8r-from-clone-to-running-app">Build story</Link>
+				</div>
+			</nav>
 		</main>
 	)
 }

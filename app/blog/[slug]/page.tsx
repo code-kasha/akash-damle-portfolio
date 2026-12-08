@@ -133,6 +133,12 @@ export default async function PostPage({
 							<time dateTime={post.published ?? post.updated}>
 								{formatPostDate(post)}
 							</time>
+							{post.published && post.updated !== post.published && (
+								<>
+									<span aria-hidden>·</span>
+									<time dateTime={post.updated}>Updated {formatPostDate(post, "updated")}</time>
+								</>
+							)}
 							<span aria-hidden>·</span>
 							<span>{post.readingMinutes} min read</span>
 						</div>

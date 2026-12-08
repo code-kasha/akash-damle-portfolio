@@ -6,6 +6,18 @@ Last updated: **2026-10-13** · Production at `16fb97c`: Rootstock (deployed 12 
 
 ---
 
+## sk8r product page and articles — 8 December 2026
+
+Prepared locally on `sk8r-page` after merging `v2@9b3702a` for the support page. The product page now shows two fresh chats, the first-try and start guides, the project workflow, platform coverage and sk8r 1.4.2. The homepage, case study and both social covers use the new message. The case study's terminal screenshot is historical.
+
+Both articles keep their addresses and show an updated date. The build story keeps the November launch and the Lead Platform and Operations API field results, then adds a disposable home-lab example with a verified checkpoint. The context-pack article keeps its November measurements and describes the current master, team setup and optional hooks. The public README describes how sk8r is built. Its older count does not verify the proposed 300 handoffs, so the page links to the workflow without a count.
+
+Validation. `pnpm lint` passed with zero errors and 50 existing warnings. `pnpm build` passed. The six requested routes and the sk8r images returned 200 from `next start` on port 3100. All 25 external links from the product page and both articles returned 200 after redirects, including sign-in for the issue form and social sharing. T3 preview confirmed light and dark, the copy confirmation and the page at 390 px. The shared header still clips “Experience” at that width. Screenshots and link results are in `C:\Users\akash\AppData\Local\Temp\portfolio-sk8r-14-f7297173`. The preview tab and server were closed.
+
+`pnpm resume` generated one page for the short PDF and five for the full PDF. A clean regeneration with the pre-edit project data also produced one and five pages. Both new PDFs were rendered and inspected. Publication waits for Akash's review.
+
+---
+
 ## Support page — 8 December 2026
 
 At Akash's request, via the sk8r lead, added `/support` on `support-page` from `v2@03a5c89` for local review. The page explains how donations help fund the AI subscriptions used to build sk8r and other open-source tools. The UPI heading includes NRIs with an Indian bank account, as Akash requested. The panel has a scannable QR and a copy button for the UPI ID. GitHub Sponsors offers one-time and monthly support, and a JSX comment marks the future Ko-fi slot. The page has its own metadata and sitemap entry. Akash will decide where to link it from.
@@ -13,6 +25,12 @@ At Akash's request, via the sk8r lead, added `/support` on `support-page` from `
 Image provenance. The Google Pay card came from `C:\Users\akash\.t3\userdata\attachments\mcp-e646e4c5-840f-4499-8219-e7e1287d7f22-1a9d682b-0d84-4788-83ad-f595a8674ad6.png`. A one-off Node script used Next's bundled sharp 0.34.5 to extract the box at left 214, top 387, width 724, height 724 (pixels from the top left), then added 88 white pixels on each side for the quiet zone. The resulting `public/support/upi-qr.png` is 900 × 900 and contains only the QR and its margin. ZXing-C++ decoded the original and cropped PNG to the same 68-byte UPI payload for `akashdamle07@oksbi`.
 
 Validation. `pnpm lint` passed with 0 errors and 50 existing warnings. `pnpm build` generated `/support` as a static page. `next start` on loopback port 58578 returned 200 for the page, sitemap and QR, with the expected metadata and heading. Browser checks confirmed the copy button's confirmation, a white QR background in both themes and no content overflow at 390 px. The shared header still clips “Experience” at that width. Screenshots are `light.png`, `dark.png` and `mobile.png` in `C:\Users\akash\AppData\Local\Temp\portfolio-support-e92700d6`. ZXing-C++ decoded the same payload from all three. The GitHub Sponsors profile displayed monthly and one-time options. No payment was attempted. The browser tab and local server were closed.
+
+---
+
+## sk8r page, plan and draft (sk8r Step 14.1) — 5 December 2026
+
+At Akash's request, from the sk8r lead's handoff (sk8r Phase 14). Branch `sk8r-page` from `v2@03a5c89`, local only. Before starting: the Workspace copy, `D:\Studio\projects\akash-damle-portfolio`, `origin/v2` and `origin/main` were all at `03a5c89`. Plan in `docs/sk8r-page-plan.md` (what is online, audience, message, sections, claims and what each rests on, questions for Akash). `app/sk8r/page.tsx` is redrafted for everyone: opens with "Your AI chats forget. Your project shouldn't.", the trip difference as two chat windows in the hero, three steps and "Keep your momentum.", the four files, the first try, what you can do (code runs are one of five), safety and limits. All text from sk8r's README on `main@ff3a9be` and `docs/first-try.md`. The master model, checkpoints and sharing are only in sk8r's "Unreleased", so the page waits for the next sk8r release; its doc links 404 until then. `pnpm install` (lockfile unchanged), ESLint on the page silent, `pnpm build` passes; `/sk8r` answered 200 from `next start` with the new title and preview tags. Not checked: how it looks (no browser tool here), the social image (still the old cover), `/projects/sk8r` and the home chip (14.2). Paused for Akash.
 
 ---
 
