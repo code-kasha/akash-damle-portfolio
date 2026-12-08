@@ -53,8 +53,8 @@ export default function SupportPage() {
 					className="bg-card text-card-foreground flex flex-wrap items-center justify-between gap-4 rounded-2xl border p-5 sm:p-6"
 				>
 					<div>
-						<h2 id="support-sponsors" className="font-display text-xl font-semibold">From anywhere</h2>
-						<p className="text-muted-foreground mt-1 text-sm">Sponsor once or monthly on GitHub.</p>
+						<h2 id="support-sponsors" className="font-display text-xl font-semibold">On GitHub</h2>
+						<p className="text-muted-foreground mt-1 text-sm">Sponsor once or monthly with GitHub Sponsors.</p>
 					</div>
 					<Button asChild className="h-10 rounded-full px-5">
 						<a href={contact.githubSponsors}>GitHub Sponsors</a>
