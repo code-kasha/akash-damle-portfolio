@@ -95,7 +95,7 @@ export default function HomePage() {
 								<span className="bg-primary text-primary-foreground shrink-0 rounded-full px-2.5 py-1 font-mono text-[0.65rem] tracking-widest uppercase">
 									New tool
 								</span>
-								<span className="min-w-0">sk8r 1.4.2 · Switch AI tools and pick up where you left off</span>
+								<span className="min-w-0">sk8r 1.6.0 · Your project has a Pulse</span>
 								<span
 									aria-hidden
 									className="text-primary shrink-0 transition-transform group-hover:translate-x-0.5"

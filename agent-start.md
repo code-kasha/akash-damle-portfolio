@@ -2,7 +2,15 @@
 
 Context handoff for this repository. Read this first, then `AGENTS.md`.
 
-Last updated: **2026-10-13** · Production at `16fb97c`: Rootstock (deployed 12 October), and Pro Meet Desk, the project reorder and the homepage stats (deployed 13 October at Akash's request).
+Last updated: **2026-12-13**. The sk8r 1.6.0 website update is ready for local review and awaits publication approval.
+
+---
+
+## sk8r 1.6.0 website review — 10 December 2026
+
+Prepared the Pulse release locally for review. The product page, project case study, homepage, covers, build story and long résumé reflect the release. The project image uses actual 1.6.0 terminal output from a disposable example. The marked macOS release note can be removed when the install check runs. The build story keeps its original publication date and shows a 10 December update. The context-pack article retains its earlier text and dates as the origin of the workflow.
+
+The production build passed. Lint reported zero errors and the existing 50 warnings. Verified rendered sk8r GitHub links and section anchors. The homepage and case-study previews, profile README patch and release article outline are in the local website capability's sk8r 1.6.0 release review. The portfolio and profile changes have separate local review branches. Publication awaits approval.
 
 ---
 

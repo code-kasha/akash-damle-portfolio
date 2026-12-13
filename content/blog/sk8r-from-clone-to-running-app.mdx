@@ -1,6 +1,6 @@
 sk8r started with a question I wanted answered before opening another terminal. After I clone a project, can I see how it will be set up, approve the plan once and know whether the application really started?
 
-Version 1.0 reached PyPI on 16 November 2026. The setup workflow is still part of [sk8r](/sk8r). In 1.4.2, it sits alongside a way to carry a project across AI chats. The plan tells the next chat where to start, the briefing tells it why, and the log tells it what changed.
+Version 1.0 reached PyPI on 16 November 2026. The setup workflow is still part of [sk8r](/sk8r). In 1.6.0, the Pulse gives a fresh AI chat a short view of what’s in progress, what comes next and which one-off jobs are open.
 
 ## What one approval covers
 
@@ -23,15 +23,15 @@ Lead Platform exposed the limits of checking that an interpreter exists. Its fir
 
 Operations API reached HTTP 200 about 11 seconds after one approval. The dependencies were already present, so the timing covers approval through a verified start on that machine. It gives no timing for downloading packages on a fresh clone. The start check released its port and the project's own tests passed. [Operations API field report](https://github.com/code-kasha/sk8r/blob/main/results/operations-api.md).
 
-Those runs explain why I still want the four states visible. The [case study screenshot](/projects/sk8r) shows a historical dry run on a disposable Django layout, with all four states incomplete.
+Those runs explain why I still want the four states visible. A [dry run on a disposable Django layout](/sk8r.png) reported all four states as incomplete before setup.
 
 ## What the next chat needs
 
-A working application answers “Does it start?” A new chat still needs to know “What's next?” Ask your AI to set up a briefing and plan with `sk8r pack init`. For a task that needs no software setup, `sk8r pack init --general` also gives you a dated log. The files stay in the project folder, so any AI with access to it can take over. At the end of a session, ask the AI to record what changed and refresh the briefing. Review the edits before committing them.
+A working application answers “Does it start?” A new chat still needs to know “What's next?” Ask your AI to set up the briefing, plan and Pulse with `sk8r pack init`. Read the Pulse with `sk8r pulse`, or see it in the [case study](/projects/sk8r). Ask your AI to set the agreed next step with `sk8r pulse next`, record a one-off with `sk8r pulse add`, and close it with `sk8r pulse done`. For a task that needs no software setup, `sk8r pack init --general` also gives you a dated log. The files stay in the project folder, so any AI with access to it can take over. At the end of a session, ask the AI to record what changed and refresh the briefing. Review the edits before committing them.
 
 I described the workflow that sk8r grew from in [the context-pack article](/blog/a-context-pack-for-ai-sessions-measured) on 3 November 2026.
 
-The same habit matters when the work has several owners. You can ask one AI to maintain the plan, give a task to another, and review the work before it goes into the record. [Working with several AIs](https://github.com/code-kasha/sk8r/blob/main/docs/agents.md).
+The same habit matters when the work has several owners. You can ask one AI to maintain the plan, give a task to another, and review the work before it goes into the record. A plan can span several files. sk8r gives each task a `file:line` reference, and the builder can find one by code with `sk8r brief P4`. [Running a team of AI models](https://github.com/code-kasha/sk8r/blob/main/docs/workflow.md).
 
 ## A home lab as a task manager for your AI team
 
@@ -39,6 +39,8 @@ Give each change an owner, a review and a checkpoint. In a disposable trial with
 
 Ask “What did we change last week?” and the AI can read the relevant dates in the log. It can tell you what changed, who owned it and which checkpoint contains the reviewed settings. Checkpoints cover the folders you declare, so preview those paths and take a baseline before making changes. [Add folders and checkpoints](https://github.com/code-kasha/sk8r/blob/main/docs/general-projects.md#add-folders-and-checkpoints).
 
-## Try sk8r 1.4.2
+## Try sk8r 1.6.0
 
-[Install sk8r from PyPI](https://pypi.org/project/sk8r/1.4.2/) with `uv tool install sk8r`. [Try the ten-minute handoff](https://github.com/code-kasha/sk8r/blob/main/docs/first-try.md) to see what a fresh chat can pick up, or open the [start guide](https://github.com/code-kasha/sk8r/blob/main/docs/start.md) to set up your own folder.
+[Install sk8r from PyPI](https://pypi.org/project/sk8r/1.6.0/) with `uv tool install sk8r`. [Try the ten-minute handoff](https://github.com/code-kasha/sk8r/blob/main/docs/first-try.md) to see what a fresh chat can pick up, or open the [start guide](https://github.com/code-kasha/sk8r/blob/main/docs/start.md) to set up your own folder.
+
+The 1.6.0 fixes count tasks under `## Next`, let undo finish after adopting a project and refreshing its briefing, and refresh the briefing from the pre-commit hook on Windows CRLF checkouts. The test suite also passes on Linux systems without a `python` command and on Python 3.14. The docs now have one page per topic, down from 27 pages to 15. Moved pages point to their replacements until 2.0. [1.6.0 release notes](https://github.com/code-kasha/sk8r/releases/tag/v1.6.0).

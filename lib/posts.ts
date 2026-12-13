@@ -31,9 +31,9 @@ export const posts: Post[] = [
 	{
 		slug: 'sk8r-from-clone-to-running-app',
 		title: 'sk8r: from a fresh clone to a project the next AI can pick up',
-		description: 'What one approval established in the original setup runs, and how sk8r 1.4.2 carries a plan, reviews and changes across AI chats.',
+		description: 'What one approval established in the original setup runs, and how the Pulse in sk8r 1.6.0 tells the next AI chat where to start.',
 		published: '2026-11-16',
-		updated: '2026-12-08',
+		updated: '2026-12-10',
 		status: 'published',
 		tags: ['Python', 'Developer tools', 'AI agents', 'T3 Code'],
 		readingMinutes: 3,
