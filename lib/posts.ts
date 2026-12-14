@@ -31,9 +31,9 @@ export const posts: Post[] = [
 	{
 		slug: 'sk8r-from-clone-to-running-app',
 		title: 'sk8r: from a fresh clone to a project the next AI can pick up',
-		description: 'What one approval established in the original setup runs, and how the Pulse in sk8r 1.6.0 tells the next AI chat where to start.',
+		description: 'What one approval established in the original setup runs, how the Pulse helps the next AI chat, and what the optional guard does in sk8r 1.7.1.',
 		published: '2026-11-16',
-		updated: '2026-12-10',
+		updated: '2026-12-14',
 		status: 'published',
 		tags: ['Python', 'Developer tools', 'AI agents', 'T3 Code'],
 		readingMinutes: 3,
@@ -42,9 +42,9 @@ export const posts: Post[] = [
 		slug: 'a-context-pack-for-ai-sessions-measured',
 		title: 'One task, one commit, one pack update: running a long project across fresh AI threads',
 		description:
-			'What I measured when fresh AI threads started work with a short project briefing in November 2026, and how to set up the workflow in sk8r 1.4.2.',
+			'What I measured when fresh AI threads started work with a short project briefing in November 2026, and how to set up the workflow in sk8r 1.7.1.',
 		published: '2026-11-03',
-		updated: '2026-12-08',
+		updated: '2026-12-14',
 		status: 'published',
 		tags: ['AI agents', 'Claude Code', 'Workflow'],
 		readingMinutes: 6,

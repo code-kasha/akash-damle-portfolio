@@ -6,8 +6,9 @@ import { Button } from "@/components/ui/button"
 
 const repo = "https://github.com/code-kasha/sk8r"
 const docs = `${repo}/blob/main/docs`
-const release = "1.6.0"
-const cover = `/sk8r-${release}-social.png`
+const release = "1.7.1"
+const cover = "/sk8r-social.png"
+const coverAlt = "Your AI chats forget. Your project shouldn't."
 const pypi = `https://pypi.org/project/sk8r/${release}/`
 const citationFile = `${repo}/blob/v${release}/CITATION.cff`
 const plainCitation = `Damle, Akash (2026). sk8r (v${release}) [Software]. ${repo}`
@@ -30,13 +31,13 @@ export const metadata: Metadata = {
 		url: "/sk8r",
 		title: headline,
 		description,
-		images: [{ url: cover, width: 1280, height: 640, alt: headline }],
+		images: [{ url: cover, width: 1280, height: 640, alt: coverAlt }],
 	},
 	twitter: {
 		card: "summary_large_image",
 		title: headline,
 		description,
-		images: [{ url: cover, alt: headline }],
+		images: [{ url: cover, alt: coverAlt }],
 	},
 }
 
@@ -154,6 +155,27 @@ One-offs:
 					<p className="mt-4 text-sm leading-relaxed">
 						<a className={textLink} href={`${docs}/pulse.md#when-sk8r-stops-you`}>What happens when the Pulse flatlines</a>{" · "}
 						<a className={textLink} href={`${docs}/pulse.md#chat-start-hook`}>Set up the chat-start hook</a>
+					</p>
+				</div>
+			</section>
+
+			<section className={section} aria-labelledby="guard">
+				<div className="mx-auto max-w-5xl">
+					<h2 id="guard" className={heading}>New in {release} · A life jacket for your project</h2>
+					<p className="text-muted-foreground mt-4 max-w-3xl leading-relaxed">
+						The guard is optional in Claude Code and Codex. It&apos;s easy to get around and is there to stop three accidents:
+					</p>
+					<ul className="text-muted-foreground mt-4 list-disc space-y-2 pl-5 leading-relaxed">
+						<li>An AI changes your team&apos;s rules without being asked.</li>
+						<li>An AI writes in a different project by mistake.</li>
+						<li>An AI deletes or moves a whole project or its Git history.</li>
+					</ul>
+					<p className="text-muted-foreground mt-4 max-w-3xl leading-relaxed">
+						With the optional context hooks, sk8r warns when a chat gets long. If the project has a <code>HANDOFF.md</code>, a fresh chat sees what was handed over or gets a prompt to read it.
+					</p>
+					<p className="mt-4 text-sm leading-relaxed">
+						<a className={textLink} href={`${docs}/guard.md`}>Read the guard guide</a>{" · "}
+						<a className={textLink} href={`${docs}/briefing.md#chat-length-warning`}>Set up the chat length warning</a>
 					</p>
 				</div>
 			</section>
@@ -294,10 +316,9 @@ One-offs:
 							</tbody>
 						</table>
 					</div>
-					{/* macOS note for 1.6.0: remove when the macOS install check has run */}
 					<p className="bg-muted/40 text-muted-foreground mt-5 max-w-3xl rounded-xl border p-4 text-sm leading-relaxed">
-						sk8r 1.6.0&apos;s install check on macOS didn&apos;t run: GitHub had no macOS runners free on release day.
-						The automated macOS tests passed; macOS is still untested on a real Mac.
+						The <a className={textLink} href={`${repo}/actions/runs/49332770413`}>automated macOS tests</a> passed for sk8r {release}.
+						GitHub&apos;s <a className={textLink} href={`${repo}/actions/runs/49335805530`}>macOS install checks</a> were cancelled.
 					</p>
 					<p className="text-muted-foreground mt-5 leading-relaxed">
 						<strong className="text-foreground">Help wanted.</strong> If you use sk8r with a tool or system marked 🟡,{" "}
@@ -345,8 +366,7 @@ One-offs:
 					<a className={textLink} href={repo}>GitHub</a>
 					<a className={textLink} href={pypi}>PyPI</a>
 					<a className={textLink} href={`${docs}/README.md`}>Documentation</a>
-					<a className={textLink} href={`${docs}/briefing.md#chat-length-warning`}>Chat length warning</a>
-					<a className={textLink} href={`${repo}/releases/tag/v${release}`}>1.6.0 release notes</a>
+					<a className={textLink} href={`${repo}/releases/tag/v${release}`}>{release} release notes</a>
 					<a className={textLink} href={`${repo}/blob/main/CONTRIBUTORS.md`}>Contributors</a>
 					<Link className={textLink} href="/projects/sk8r">Project case study</Link>
 					<Link className={textLink} href="/blog/sk8r-from-clone-to-running-app">Build story</Link>

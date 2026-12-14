@@ -1,6 +1,6 @@
 sk8r started with a question I wanted answered before opening another terminal. After I clone a project, can I see how it will be set up, approve the plan once and know whether the application really started?
 
-Version 1.0 reached PyPI on 16 November 2026. The setup workflow is still part of [sk8r](/sk8r). In 1.6.0, the Pulse gives a fresh AI chat a short view of what’s in progress, what comes next and which one-off jobs are open.
+Version 1.0 reached PyPI on 16 November 2026. The setup workflow is still part of [sk8r](/sk8r). The Pulse, added in 1.6.0, gives a fresh AI chat a short view of what’s in progress, what comes next and which one-off jobs are open.
 
 ## What one approval covers
 
@@ -39,8 +39,10 @@ Give each change an owner, a review and a checkpoint. In a disposable trial with
 
 Ask “What did we change last week?” and the AI can read the relevant dates in the log. It can tell you what changed, who owned it and which checkpoint contains the reviewed settings. Checkpoints cover the folders you declare, so preview those paths and take a baseline before making changes. [Add folders and checkpoints](https://github.com/code-kasha/sk8r/blob/main/docs/general-projects.md#add-folders-and-checkpoints).
 
-## Try sk8r 1.6.0
+## Try sk8r 1.7.1
 
-[Install sk8r from PyPI](https://pypi.org/project/sk8r/1.6.0/) with `uv tool install sk8r`. [Try the ten-minute handoff](https://github.com/code-kasha/sk8r/blob/main/docs/first-try.md) to see what a fresh chat can pick up, or open the [start guide](https://github.com/code-kasha/sk8r/blob/main/docs/start.md) to set up your own folder.
+[Install sk8r from PyPI](https://pypi.org/project/sk8r/1.7.1/) with `uv tool install sk8r`. [Try the ten-minute handoff](https://github.com/code-kasha/sk8r/blob/main/docs/first-try.md) to see what a fresh chat can pick up, or open the [start guide](https://github.com/code-kasha/sk8r/blob/main/docs/start.md) to set up your own folder.
 
-The 1.6.0 fixes count tasks under `## Next`, let undo finish after adopting a project and refreshing its briefing, and refresh the briefing from the pre-commit hook on Windows CRLF checkouts. The test suite also passes on Linux systems without a `python` command and on Python 3.14. The docs now have one page per topic, down from 27 pages to 15. Moved pages point to their replacements until 2.0. [1.6.0 release notes](https://github.com/code-kasha/sk8r/releases/tag/v1.6.0).
+The [guard](https://github.com/code-kasha/sk8r/blob/main/docs/guard.md) is an optional life jacket for Claude Code and Codex. It helps stop an AI from changing your team's rules on its own, writing in the wrong project or deleting a whole project. It's easy to get around.
+
+With the [context hooks](https://github.com/code-kasha/sk8r/blob/main/docs/briefing.md#chat-length-warning), sk8r warns when a chat gets long. If you leave a `HANDOFF.md`, the next chat sees what's left or gets a prompt to read it. [1.7.1 release notes](https://github.com/code-kasha/sk8r/releases/tag/v1.7.1).

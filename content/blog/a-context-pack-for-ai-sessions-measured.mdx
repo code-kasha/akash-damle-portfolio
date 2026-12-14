@@ -60,7 +60,7 @@ If tokens matter more to you than the task-level guarantee, you can update at ph
 
 The tests covered one project, one model, three phase starts and one run per condition. The upkeep figures draw on the original session records and ten replayed updates. The estimate for an update in a thread that already holds the briefing is inferred. The measurements cover starting a new thread and maintaining the briefing. Comparing compaction or measuring the code those threads eventually produced would take a different test.
 
-## Using the workflow in sk8r 1.4.2
+## Using the workflow in sk8r 1.7.1
 
 In a Git project, run `sk8r pack init --dry-run` to preview the plan, then `sk8r pack init` to review and approve setup. It finds or creates a plan, creates a briefing, records their paths in `sk8r.toml` and adds a start-here block to `AGENTS.md` while keeping existing instructions. It can add a `CLAUDE.md` import so Claude Code reads those same instructions.
 
@@ -69,3 +69,5 @@ In an interactive terminal, setup asks which one model is the **master**, respon
 The hooks are optional. `--hook` adds the Git pre-commit refresh, which reads the staged plan. `--remind claude` adds the Claude Code reminder after a commit. Without hooks, ask your AI to refresh the briefing with `sk8r pack`, or run `sk8r pack --check` to see whether it is stale. The [hook guide](https://github.com/code-kasha/sk8r/blob/main/docs/hooks.md) shows how to preview and add either hook.
 
 The briefing carries what someone records in it. At wrap-up, ask your AI to write down what it decided and where the next chat should start. The [sk8r build story](/blog/sk8r-from-clone-to-running-app) follows that idea from application setup to a plan, review and checkpoint for changes outside the code repository.
+
+The optional [Claude Code and Codex context hooks](https://github.com/code-kasha/sk8r/blob/main/docs/briefing.md#chat-length-warning) warn when a chat gets long. A fresh chat gets the Pulse line. If you left a `HANDOFF.md`, it also sees what's left or gets a prompt to read the file.
