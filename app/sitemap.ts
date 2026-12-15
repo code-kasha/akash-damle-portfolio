@@ -12,7 +12,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 	return [
 		{ url: new URL("/", contact.site).href },
 		{ url: new URL("/sk8r", contact.site).href },
-		{ url: new URL("/support", contact.site).href },
 		...projects.map((project) => ({
 			url: new URL(`/projects/${project.slug}`, contact.site).href,
 		})),

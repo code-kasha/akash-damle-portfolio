@@ -5,6 +5,11 @@ import createMDX from "@next/mdx";
 // because Next loads .js before .ts, silently replaced this one.
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["192.168.0.100"],
+  // The donation page was removed on 2026-12-15 (Vercel Hobby is
+  // non-commercial). Send old links and the old QR image path home.
+  async redirects() {
+    return [{ source: "/support/:path*", destination: "/", permanent: true }];
+  },
 };
 
 // Blog bodies in content/blog/*.mdx are imported by app/blog/[slug].
