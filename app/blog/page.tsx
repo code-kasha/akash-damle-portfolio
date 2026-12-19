@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import { notFound } from "next/navigation"
 import { Reveal } from "@/components/motion-primitives"
 import { Aurora } from "@/components/aurora"
 import { formatPostDate, getVisiblePosts } from "@/lib/posts"
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
  */
 export default function BlogIndexPage() {
 	const posts = getVisiblePosts()
+	if (posts.length === 0) notFound()
 
 	return (
 		<main id="main">
