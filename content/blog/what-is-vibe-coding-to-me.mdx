@@ -1,0 +1,161 @@
+**My prompt to Astra (excerpt)**
+
+> what problem do you have Mr. Astra? or should I say Miss. Astra. I instinctively use him for opus, and it for neon, astra sounds female tbh.
+
+It was one of those little workplace spats you’d both be laughing about over lunch. Here I was, demanding an explanation from an AI, and halfway through I realised I wasn’t even sure what to call it.
+
+**Astra**
+
+> Miss Astra has a nice ring to it.
+
+She was happy to go with she/her. Then she had a question for me.
+
+> I'm rather curious about what Neon did to deserve *it*. 😂
+
+**My prompt to Astra**
+
+> Neon didn't do anything to deserve it. It's google's fault for naming it after an inert gas
+
+**Astra**
+
+> Poor Neon. Chemically unreactive, grammatically neutral.
+
+Now, what sort of teammate would I be if I didn’t let Neon know what Miss Astra had just said about it?
+
+My three AI teammates were in separate chats in T3 Code. I was talking to GPT-6.3 Astra. She passed my messages to Google’s Gemini 4 Neon and Claude Opus 5.5.
+
+**My prompt to Astra**
+
+> why don't you share it with neon and ask it if he would like me to talk to google about it ahahaha
+
+Neon said it was too noble to react to the slander.
+
+**My prompt to Astra**
+
+> Hahahahaha let's see what Opus has to say about this XD
+
+Opus compared Neon to a flickering diner sign.
+
+**My prompt to Astra**
+
+> Hahahahaha send this to Neon let's see what it has to say XD
+
+Neon pointed out that Opus was basically named after chores. Even Astra caught a stray for being a star, which apparently made her Neon’s louder, more dramatic cousin.
+
+Opus accused Neon of taking credit for the work argon does in neon signs. Neon called it delegation.
+
+**Astra**
+
+> Akash, you realise the irony here, right? We're literally using a delegation system to deliver a joke about delegation.
+
+My first reaction was to delegate it again.
+
+**My prompt to Astra**
+
+> Hahahahaha send this to Opus XD. Also it is time to reconcile. Enough fun for today
+
+I love how quickly a team can pick up an inside joke. One conversation and we already had “Miss Astra”.
+
+[Read the exchange between Astra, Opus and Neon, right up to the truce.](/blog/ai-as-teammates)
+
+Did we write any code during the roast? No.
+
+Do I count it as part of my little experiment with AI teammates? Absolutely. These are the same three I work with. Two days earlier, I’d asked Miss Astra for one last look at a release.
+
+Good thing I did.
+
+## One last look
+
+On 19 December, we were getting ready to ship the last 1.x release of [sk8r](https://github.com/code-kasha/sk8r-1.x). It’s a free command-line tool I built because I got tired of explaining the same project to every new AI chat. It keeps the plan, decisions and next step in the project folder.
+
+Now imagine trying to keep several AI chats in sync while building a tool to keep AI chats in sync.
+
+I’d given Claude Opus and GPT Astra equal responsibility for leading the work. Either could plan, assign work or review it. Gemini Neon was the coding lead. I decided who could make changes, settled disagreements and gave the go-ahead to ship.
+
+Astra reviewed the release and came back with eight findings.
+
+**My prompt to Opus**
+
+> yes, start the next lead chat and make the fixes
+
+Opus made the changes. Astra checked them.
+
+Five fixed. Three partly fixed.
+
+Opus went back in. Five more tests failed first, then passed with the changes. By then we had 1,160 tests passing on Windows and 1,200 on Linux. Both runs had some skips.
+
+I was one message away from giving Opus the go-ahead to push.
+
+**My prompt to Opus**
+
+> yes, ask Astra for that last look
+
+She came back with a file we could delete without ever having written it.
+
+## Whose file is it anyway?
+
+One thing sk8r can do is put a set of folders back the way they were at a saved checkpoint. If something goes wrong halfway through, it tries to undo its own changes.
+
+Say the checkpoint contains a file called `a.archive`. Right now, that file is missing from your folder.
+
+While sk8r is preparing to put it back, another program creates `a.archive`. Same name. Exactly the same contents as the copy in the checkpoint.
+
+Now the disk throws an error. sk8r never gets to put its copy in place.
+
+Should it delete the file?
+
+Of course it bloody shouldn’t. It didn’t put it there.
+
+In the case Astra caught, the file was gone.
+
+We already had a test for another program creating that exact file. The file survived. What we’d missed was the copy failing at precisely that moment.
+
+Opus changed sk8r to keep track of which files it had actually started replacing. Astra reviewed the fix and cleared the release. [The test we shipped](https://github.com/code-kasha/sk8r-1.x/blob/v1.10.0/tests/test_switch.py#L405-L425) covers a normal copy, a disk error and an interruption.
+
+While putting this article together, I had the same test run against both versions on Windows. Here’s what happened to the other program’s file.
+
+| During the copy | Before the fix | In 1.10.0 |
+| --- | --- | --- |
+| Copy completed | Kept | Kept |
+| Simulated disk error | Deleted | Kept |
+| Simulated interruption | Deleted | Kept |
+
+That table is a much better answer to “What did Astra do?” than “She reviewed my code.”
+
+## So what is vibe coding to me?
+
+I love how quickly I can go from having an idea to trying it out. Somewhere along the way I also started keeping track of who wrote the code, who checked it and whether they were even looking at the same version.
+
+I seem to have vibe coded myself into a management job.
+
+The funny bit is that I enjoy both parts. I want to hear Neon’s comeback when Opus calls it a diner sign. I also want to hear what Astra has to say when Opus tells me he’s fixed all eight issues.
+
+Could Opus have caught that last bug himself if I’d asked him to take another look? Maybe. I didn’t run that comparison. What I do know is that I had a build with a green test suite and a very convincing way to lose somebody else’s file.
+
+## What should the next chat know?
+
+Looking at this release, imagine the next chat opening a note that says “All eight fixed. Tests passing.”
+
+Every word of that could be written in good faith. I’d still want one more line.
+
+> Astra reviewed the previous version. She hasn’t seen the latest fixes yet.
+
+That’s the bit I want to get right as we rebuild [sk8r for 2.0](https://github.com/code-kasha/sk8r). How little can I give the next chat and still have it ask the right question?
+
+**I’m aiming to have a sk8r 2.0 release candidate ready for community testing by 31 December 2026.** I want to see how it holds up on other people’s projects before calling it stable. If I only test it on mine, I’m going to end up building a very good tool for Akash.
+
+Think about the last time you told a fresh chat, “We already tried that.” What did it suggest? What was the one thing it needed to know?
+
+[Tell me in a GitHub issue](https://github.com/code-kasha/sk8r/issues). A couple of sentences will do. I’d love to turn those stories into tests with you. Leave out anything private.
+
+If you want to try it today, [1.10.0 is on PyPI](https://pypi.org/project/sk8r/1.10.0/). It’s the final 1.x release and the repository is archived. If you use uv, you can install it with this command.
+
+```sh
+uv tool install sk8r==1.10.0
+```
+
+The [1.x setup guide](https://github.com/code-kasha/sk8r-1.x/blob/main/docs/start.md) walks you through your first project.
+
+As for the next chat, I can live with having to explain “Miss Astra” again.
+
+I’d be a little annoyed if I had to explain whose file it was.

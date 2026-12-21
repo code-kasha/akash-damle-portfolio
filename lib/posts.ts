@@ -29,6 +29,26 @@ export type Post = {
  */
 export const posts: Post[] = [
 	{
+		slug: 'what-is-vibe-coding-to-me',
+		title: 'What is vibe coding to me?',
+		description: 'I asked one AI to check another’s work. Over a thousand tests were passing. One last review found a way to delete a file we never wrote.',
+		published: '2026-12-21',
+		updated: '2026-12-21',
+		status: 'published',
+		tags: ['Vibe coding', 'AI agents', 'sk8r'],
+		readingMinutes: 6,
+	},
+	{
+		slug: 'ai-as-teammates',
+		title: 'I asked three AI models about their names and ended up brokering a truce',
+		description: 'I offered to take Neon’s name up with Google. A few messages later, Opus was accusing it of taking credit for its coworkers’ glow.',
+		published: '2026-12-21',
+		updated: '2026-12-21',
+		status: 'published',
+		tags: ['AI agents', 'T3 Code'],
+		readingMinutes: 4,
+	},
+	{
 		slug: 'sk8r-from-clone-to-running-app',
 		title: 'sk8r: from a fresh clone to a project the next AI can pick up',
 		description: 'What one approval established in the original setup runs, how the Pulse helps the next AI chat, and what the optional guard does in sk8r 1.7.1.',
